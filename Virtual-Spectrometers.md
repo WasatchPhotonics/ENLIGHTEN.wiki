@@ -36,7 +36,7 @@ To go back to using a real one:
 scripts\bootstrap activate
 ```
 
-## Note
+## Usage on old commits/branches
 
 Because of how it's kept outside of the Enlighten codebase, pyusb-virtspec will work with (probably) any version of Enlighten. To do so easily, you may want to patch the build script to your working tree:
 
