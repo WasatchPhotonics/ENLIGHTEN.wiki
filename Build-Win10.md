@@ -1,5 +1,3 @@
-# Windows 10
-
 ## Dependencies
 
 The following installation sequence is recommended:
