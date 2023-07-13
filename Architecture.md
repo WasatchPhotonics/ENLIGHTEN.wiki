@@ -3,7 +3,7 @@ documentation pages.~
 
 [View the Architecture diagram here.](https://wasatchphotonics.com/api/ENLIGHTEN/dot_inline_dotgraph_1.svg)
 
-View earlier versions of the architecture [here](https://wasatchphotonics.com/api/ENLIGHTEN/md__r_e_a_d_m_e__h_i_s_t_o_r_y.html).
+View historical versions of the architecture [here](https://wasatchphotonics.com/api/ENLIGHTEN/md__r_e_a_d_m_e__h_i_s_t_o_r_y.html).
 
 ## Key Files and Classes
 
