@@ -1,5 +1,3 @@
-# Architecture
-
 ~Click individual classes in the following diagram to access their individual
 documentation pages.~
 
