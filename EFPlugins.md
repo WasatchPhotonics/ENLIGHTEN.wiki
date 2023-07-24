@@ -43,9 +43,19 @@ The `process_request` function served two purposes. It could be continuously inv
 
 ### Pandas
 
-## More
+## More / Unedited
 
 My whiteboard session leading up to this document is here.
 
 ![IMG-8311](https://github.com/WasatchPhotonics/ENLIGHTEN/assets/124081765/7038b5cd-e6a6-4acf-bb56-50f260a14e91)
+
+Paste of Apple's Garageband Plugin system. Like ours it is organized into groups. It shows a design for having multiple plugins (up to four) in a signal post processing stack.
+
+<img width="341" alt="image" src="https://github.com/WasatchPhotonics/ENLIGHTEN/assets/124081765/8aa2e251-db86-491e-8f50-704922858b3e">
+
+One obvious complication is the `second_graph` capability. This diagram shows the soup of complexity that can arise from combining stackable plugins with optional additional graphs.
+
+![image](https://github.com/WasatchPhotonics/ENLIGHTEN/assets/124081765/76b97564-7417-4472-91e5-88f93dcb68e5)
+
+I think it would be better to let the user choose how many graphs there are instead of the plugin. Then each graph can have 0 or more plugins applied to it. Plugins used by a graph should be listed in the legend. 
 
