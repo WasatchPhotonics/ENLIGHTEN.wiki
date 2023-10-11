@@ -1,3 +1,5 @@
+# Windows 10 Development Environment
+
 ## Dependencies
 
 The following installation sequence is recommended:
@@ -9,7 +11,7 @@ The following installation sequence is recommended:
 - [Wasatch.PY](https://github.com/WasatchPhotonics/Wasatch.PY) (clone parallel to Enlighten)
 - [Enlighten](https://github.com/WasatchPhotonics/ENLIGHTEN) (clone parallel to Wasatch.PY)
 
-Windows environments have additional dependencies for KnowItAll support:
+Windows environments have additional dependencies if you need KnowItAll support:
 
 - [KnowItAllWrapper](https://github.com/WasatchPhotonics/KnowItAllWrapper)
     - a compiled copy of KIAConsole is in dist/
@@ -41,9 +43,16 @@ _do not_ quote them (e.g., do *not* type: set PYTHONPATH="..\Wasatch.PY")
 
 ## Activating the environment
 
-When interacting with Enlighten, be sure to activate your shell. This provides access to the dependencies, such as numpy and matplotlib, and it is required for running Enlighten or creating installers.
+When interacting with Enlighten, be sure to activate your shell. This provides 
+access to the dependencies, such as numpy and matplotlib, and it is required for
+running Enlighten or creating installers.
 
     $ scripts\bootstrap.bat activate
+
+Note that conda will "solve" (create) environments much more quickly if you
+use the new libmamba solver described here:
+
+- https://www.anaconda.com/blog/a-faster-conda-for-a-growing-community
 
 ## Running Enlighten
 
