@@ -195,6 +195,23 @@ def on_gui(ctl):
 
 Under Enlighten settings, we may have a "persist plugins after restart" option, when enabled the active plugin list is saved and loaded through configuration.
 
+## Multi-graph + Stack
+
+The complications mentioned earlier were inadvertently solved by the user concept.
+
+![image](https://github.com/WasatchPhotonics/ENLIGHTEN/assets/124081765/d6077761-7ee9-479e-880a-5c0b05d42f43)
+
+Any configuration of plugins being applied to primary and secondary graphs can be applied using a few basic building blocks.
+
+1. Plugins that modify the graph modify the main graph
+2. The second graph can be presented by duplicating the main graph
+3. Plugins may override the main graph
+4. Unmodified spectra is available anywhere in the post-processing stack
+
+To create an arbitrary configuration in runtime, you would first apply all plugins you want on the secondary graph, then you apply a "duplicate graph" plugin, then apply a "reset graph" plugin, then apply all the plugins you want on the primary graph. 
+
+In the screenshot it shows a sequence of [A][Duplicate][B][C][Reset]D. Which results in A, B, and C applied to the primary graph and only A applied to the secondary graph. One step further shows D only applied to the primary graph and A applied to the secondary graph. The screenshot also shows that there is a hardcoded limit of two graphs--although that is not strictly necessary, since a single sequence of plugins can be distributed among any amount of graphs using Duplicate and Reset.
+
 # EFPlugins Dev Plan
 
 Written on 2023-10-16. Planned for unspecified.
