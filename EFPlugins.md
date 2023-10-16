@@ -156,7 +156,7 @@ def on_get_spectra(ctl, spectra, wavelengths):
 
 For this demo combined plugin, we imagine two fictional plugins. One that shows the duplicate graph and one that scales the spectra on the Y-Axis. The combined plugin shows both an original and scaled graphs.
 
-```
+```python3
 def on_gui(ctl):
 
     # first define the contents
@@ -184,7 +184,7 @@ def on_get_spectra(ctl):
 
 ## What if a plugin shouldn't be mixed with others?
 
-```
+```python3
 def on_gui(ctl):
     if len(ctl.plugins.all_active) > 1:
         if msgboxYesNo("This plugin must be run by itself. Okay to stop other plugins?"):
@@ -194,3 +194,13 @@ def on_gui(ctl):
 ## plugin persistence
 
 Under Enlighten settings, we may have a "persist plugins after restart" option, when enabled the active plugin list is saved and loaded through configuration.
+
+# EFPlugins Dev Plan
+
+Written on 2023-10-16. Planned for unspecified.
+
+1. Create a branch sbee-efplugins
+2. Create a series of dummy plugins that are easy to test in EFPlugin format, under `pluginExamples/EFPlugins`
+3. Write out the API, meeting both user concept and design in the middle, successfully test on all EFPlugins
+4. Rewrite all existing plugins to use EFPlugin format
+5. Remove `pluginExamples/EFPlugins` from the source tree (possibly keeping any that are still useful)
