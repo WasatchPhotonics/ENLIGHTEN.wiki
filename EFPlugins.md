@@ -1,5 +1,7 @@
 ## Introduction
 
+SB 2023-07-24.
+
 Enlighten had an existing plugin system before I (SB) got here. I introduced Enlighten Functional plugins to simplify existing code and extend functionality. They were initially designed to as a backwards compatible extension of the existing system.
 
 **EFPlugins** is a continuation of Enlighten Functional plugins that drops backwards compatibility in an effort to extend simplifications beyond plugins themselves and into the underlying software. As such the minimum release of Enlighten that may include this is 5.0.0. EFPlugins will continue to extend functionality with dynamic widgets and added messaging features. 
@@ -59,3 +61,136 @@ One obvious complication is the `second_graph` capability. This diagram shows th
 
 I think it would be better to let the user choose how many graphs there are instead of the plugin. Then each graph can have 0 or more plugins applied to it. Plugins used by a graph should be listed in the legend. 
 
+# User Concept
+
+2023-10-16
+
+The "User Concept" is a technique for building an API where you write the program as if the API already exists. In this case I am writing this several months since last looking at my design for EFPlugins. 
+
+```python3
+
+# - we don't need an import because Enlighten functions are passed into `ctl`
+# - the program body is populated with several easy to remember event functions
+
+# This design of plugin can be easily stacked with other plugins
+# the event functions would be called in series, defined by the plugin order
+# and the `ctl.plugin` variable would be context-bound to the currently executing
+# plugin
+
+# we trust our plugin programmers can use existing libraries (or copy paste our examples)
+import pyqt5
+
+"""
+This design makes it easier to have multiple plugins running at the same time, 
+though that is not a requirement or purpose. Multiple plugins may look like this:
+
+Outside of this, instead of Connected and Enabled like before, plugins can be Added or Removed.
+
+There is a sequence active plugins, and they act in series.
+
++----------------+
+| Active Plugins |
++----------------+
+* Duplicate Graph
+* Scale [x2]
+[ Add ] [ Clear ]
+
+This would make two graphs, one scaled and one original.
+
+If the plugin order were swapped, then both graphs would be scaled,
+because it first duplicates the graph, then applies the Y-axis scale
+factor of two.
+
+Creating combined plugins can be done by loading two or more
+other plugins in a predetermined order.
+"""
+
+def on_gui(ctl):
+    """
+    Called once when plugin is added to configure GUI
+    """
+    
+    # plugins use the same unmodified GUI API that we do
+    cb = pyqt5.CheckBox()
+    cb.name = "dup"
+
+    # `util.add_label` extends Qt gui. It takes in a widget and a string
+    # and it returns a HorizontalLayout containing a label and the original widget.
+    # (This replaces the functionality added by PluginFieldWidgets, without additional state)
+    cb_with_label = ctl.util.add_label(cb, "Show Duplicate Graph")
+
+    ctl.plugin.addWidget(cb_with_label)
+
+def on_get_spectra(ctl, spectra, wavelengths):
+    """
+    called once per spectral acquisition
+    """
+
+    # ctl parameter contains many live instances from Enlighten
+    # spectra contains an array or np.array containing peak height information (pixels)
+    # wavelengths is an array of the same size as spectra containing x-axis information
+
+    wavenumbers = ctl.util.wavelengths_to_wavenumbers(wavelengths)
+
+    # we can replace spectra with a function call
+    ctl.set_spectra_pixels(spectra) # No-OP
+
+    # we can also produce the secondary graph with a function call
+    if ctl.plugin.get_widget_by_name("dup").checked:
+        ctl.set_secondary_spectra_pixels(spectra) # duplicate
+
+    # set_secondary_spectra_pixels must be called once per spectral acquisition for the graph to show
+    # otherwise the graph will hide.
+
+    # This means that as soon as the checkbox is unchecked, the graph will disappear, without having to
+    # to be explicitly destroyed.
+
+# Events include:
+# - on_gui
+# - on_gui_changed
+# - on_get_spectra
+# - on_update
+```
+
+## Combined Plugin
+
+For this demo combined plugin, we imagine two fictional plugins. One that shows the duplicate graph and one that scales the spectra on the Y-Axis. The combined plugin shows both an original and scaled graphs.
+
+```
+def on_gui(ctl):
+
+    # first define the contents
+    ctl.plugins.load("DuplicateGraph")
+    ctl.plugins.load("ScaleY")
+
+    # then define a front-end interface
+    sf = pyqt5.NumericInput()
+    sf.name = "scale_factor"
+    sf_with_label = ctl.util.add_label(cb, "Scale Factor")
+    ctl.plugin.addWidget(sf_with_label)
+
+def on_get_spectra(ctl):
+    # only the widgets added by this combined plugin will be visible to the user
+    # but widgets added by the child plugins are still accessible by the combined plugin's API
+
+    # in this case we will use that to only show the dup graph when the scale factor is not equal to 1.
+
+    showDup = ctl.plugin.get_widget("scale_factor").value != 1
+
+    # combined plugins can interact with the invisible GUI of the plugins they are combining:
+    ctl.plugin.get_widget("dup").checked = showDup 
+        
+```
+
+## What if a plugin shouldn't be mixed with others?
+
+```
+def on_gui(ctl):
+    if len(ctl.plugins.all_active) > 1:
+        if msgboxYesNo("This plugin must be run by itself. Okay to stop other plugins?"):
+            ctl.plugins.stop_others()
+```
+
+## plugin persistence
+
+Under Enlighten settings, we may have a "persist plugins after restart" option, when enabled the active plugin list is saved and loaded through configuration.
