@@ -212,6 +212,8 @@ To create an arbitrary configuration in runtime, you would first apply all plugi
 
 In the screenshot it shows a sequence of [A][Duplicate][B][C][Reset]D. Which results in A, B, and C applied to the primary graph and only A applied to the secondary graph. One step further shows D only applied to the primary graph and A applied to the secondary graph. The screenshot also shows that there is a hardcoded limit of two graphs--although that is not strictly necessary, since a single sequence of plugins can be distributed among any amount of graphs using Duplicate and Reset.
 
+That being said, the solution I suggested above, where the user decides how many graphs there are and which plugins are applied explicitly, is much better UX--although it sounds harder to engineer. That's a judgement call.
+
 # EFPlugins Dev Plan
 
 Written on 2023-10-16. Planned for unspecified.
