@@ -108,7 +108,7 @@ other plugins in a predetermined order.
 
 def on_gui(ctl):
     """
-    Called once when plugin is added to configure GUI
+    Called once, when plugin is added, to configure GUI
     """
     
     # plugins use the same unmodified GUI API that we do
