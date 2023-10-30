@@ -10,7 +10,7 @@ Enlighten had an existing plugin system before I (SB) got here. I introduced Enl
 
 ### Implementation Requirements
 
-EFPlugins will be implemented in two files.
+EFPlugins will be implemented in one file.
 
 ~`EFPlugins.py` which can be imported by plugins.~ (No Longer.)
 
