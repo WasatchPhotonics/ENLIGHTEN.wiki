@@ -12,7 +12,7 @@ Enlighten had an existing plugin system before I (SB) got here. I introduced Enl
 
 EFPlugins will be implemented in two files.
 
-`EFPlugins.py` which can be imported by plugins.
+~`EFPlugins.py` which can be imported by plugins.~ (No Longer.)
 
 `EFPluginLoader.py` which is a FeatureObject that manages loading plugins and plugin selection UI.
 
