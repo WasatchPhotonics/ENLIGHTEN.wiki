@@ -97,9 +97,10 @@ There is a sequence active plugins, and they act in series.
 
 This would make two graphs, one scaled and one original.
 
-If the plugin order were swapped, then both graphs would be scaled,
-because it first duplicates the graph, then applies the Y-axis scale
-factor of two.
+Here it first duplicates the graph, then applies the Y-axis scale
+factor of two to one of them. If the plugin order were swapped, then 
+both graphs would be scaled, because first the scaling is applied then
+a duplicate is made.
 
 Creating combined plugins can be done by loading two or more
 other plugins in a predetermined order.
