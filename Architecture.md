@@ -11,15 +11,13 @@ View historical versions of the architecture [here](https://wasatchphotonics.com
 
 ## Key Files and Classes
 
-The script you actually run to launch the ENLIGHTEN application
+The executable script that launches the ENLIGHTEN application
 is scripts/Enlighten.py.
 
 This script defines an EnlightenApplication object which instantiates a
 Controller instance, which is the real heart of the show.  This remains a somewhat
 bloated class and it remains a goal to continue shrinking it down into a
-more maintainable set of encapsulated objects.  Milestones toward achieving that
-refactoring are the many "Business Objects" which increasingly encapsulate key
-functions.
+more maintainable set of encapsulated objects.
 
 The GUI itself is defined in enlighten/assets/enlighten\_layout.ui, an XML file
 you will rarely (but occasionally) want to edit by-hand.  Typically you edit it
